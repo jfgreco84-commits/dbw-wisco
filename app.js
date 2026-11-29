@@ -123,7 +123,7 @@
     sp: "Double row for a flat floor. T-Seg for stripping coatings."
   };
   var TIERQUIP = { supreme: "More per blade, less per cut. That’s the whole point of this one.", pro: "Pro Series. Built for the hard jobs.", premium: "Good everyday blade. Crews stock these by the box.", standard: "Does the job at a fair price. Step up when the material gets hard.", economy: "Budget blade. Fine for the short job." };
-  function says(text, big) { return '<div class="bfs' + (big ? " big" : "") + '"><img alt="" src="' + askImg(big) + '"><div><b>' + esc(SAYER()) + " says</b><p>" + esc(text) + "</p></div></div>"; }
+  function says(text, big) { return '<div class="bfs' + (big ? " big" : "") + '"><img alt="' + esc(SAYER()) + '" src="' + askImg(big) + '"><div><b>' + esc(SAYER()) + " says</b><p>" + esc(text) + "</p></div></div>"; }
 
   /* Blade trouble guide. Causes and fixes follow the DBW troubleshooting page. */
   var FIX = [
@@ -211,7 +211,7 @@
   function varsFor(f, saw) { var a = f.vars.filter(function (v) { return inSaw(v, saw); }); return a.length ? a : f.vars; }
   function defVar(f, vs) { var pref = f.cats.indexOf("highspeed") >= 0 ? 14 : (f.cats.indexOf("small") >= 0 ? 4.5 : null); for (var i = 0; i < vs.length; i++) if (pref && vs[i][2] === pref) return vs[i]; return vs[0]; }
   function stars(r) { return '<span class="stars" style="--p:' + (r / 5 * 100) + '%" role="img" aria-label="' + r + ' out of 5"></span>'; }
-  function pic(f) { return '<span class="pic ' + (f.img ? "" : "none") + '">' + (f.img ? '<img loading="lazy" alt="" src="img/' + esc(f.img) + '">' : "") + "</span>"; }
+  function pic(f) { return '<span class="pic ' + (f.img ? "" : "none") + '">' + (f.img ? '<img loading="lazy" alt="' + esc(f.n) + '" src="img/' + esc(f.img) + '">' : "") + "</span>"; }
   /* Any number goes in the box. The buttons under it name the price breaks and set the box. One button adds to the cart. */
   function howMany(setAttr, goAttr) {
     return '<div class="qhow2"><div class="qadd">' + qtyHTML(1) + '<button type="button" class="btn gold qgo" ' + goAttr + '>Add to cart</button></div>' +
@@ -326,7 +326,7 @@
   function prettyPhone(c) { var d = String(c || "").replace(/\D/g, "").slice(-10); return d.length === 10 ? "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6) : ""; }
   function mineCard(r) {
     var cell = r.cell || W.textNumber || "", mail = r.email || (isBoss(r) ? W.orderEmail || "" : ""), who = isBoss(r) ? FRANK : repFirst(r);
-    return '<div class="mine' + (r.national ? " natl" : "") + (String(who).length > 7 ? " longn" : "") + '">' + (r.photo ? '<img alt="" src="brand/reps/' + esc(r.photo) + '">' : '<span class="av">' + esc(initials(r.name)) + "</span>") +
+    return '<div class="mine' + (r.national ? " natl" : "") + (String(who).length > 7 ? " longn" : "") + '">' + (r.photo ? '<img alt="' + esc(r.name) + '" src="brand/reps/' + esc(r.photo) + '">' : '<span class="av">' + esc(initials(r.name)) + "</span>") +
       '<div class="mine-id"><b>' + esc(isBoss(r) ? "Big Frank" : r.name) + "</b><span>" + esc(r.title || "Your Blade Guy") + "</span>" + (prettyPhone(cell) ? '<a class="mine-num" href="tel:' + esc(cell) + '">' + prettyPhone(cell) + "</a>" : "") + "<small>Goes straight to " + esc(String(who).replace(/\.$/, "")) + (isBoss(r) ? " himself" : "") + ". Nothing automated. No AI bots.</small>" + (isBoss(r) ? '<small class="mine-247">My phone is on 24/7. Need bailing out past midnight? I’ll expect a big order in the morning.</small>' : "") + "</div>" +
       '<div class="mine-act">' + (cell ? '<a class="btn chrome sm" href="sms:' + esc(cell) + '"><i>Text<i class="nm"> ' + esc(who) + "</i></i></a>" : "") + (mail ? '<a class="btn chrome sm" href="mailto:' + esc(mail) + '"><i>Email<i class="nm"> ' + esc(who) + "</i></i></a>" : "") + (cell ? '<a class="btn chrome sm" href="tel:' + esc(cell) + '"><i>Call<i class="nm"> ' + esc(who) + "</i></i></a>" : "") + '</div><button type="button" class="mine-x" data-norep>Not your rep? Tap here</button></div>';
   }
@@ -358,12 +358,22 @@
   ];
   function bigFrank() {
     var cell = W.textNumber || "";
-    return '<section class="sec bfsec"><div class="wrap narrow"><div class="bfhero"><img alt="Big Frank" loading="lazy" src="brand/reps/' + BOSSPIC + '"><div>' +
+    return '<section class="sec bfsec"><div class="wrap narrow"><div class="bfhero"><img alt="Frank Greco" loading="lazy" src="brand/reps/' + BOSSPIC + '"><div>' +
       '<span class="kick">In the blade business since 2002</span><h2>Big Frank, Your Blade Guy!</h2>' +
       '<p class="bfline">“Selling blades ain’t glamorous, but someone has to do it. I’m your guy.”</p>' +
       "<p>I’ve been in the blade business since 2002 and never left. Diamond Blade Warehouse has been at it since 1987.</p><p>That many years teaches you two things: what works, and who to call when you’re not sure. So tell me what you’re cutting and you’ll get a straight answer. If it’s a job I haven’t seen before, I know exactly who has, and I’ll get you the answer.</p><p>Either way you end up with the right blade at a fair price, from a guy who picks up when you call.</p>" +
       (cell ? '<div class="mine-act"><a class="btn gold shine" href="sms:' + esc(cell) + '">Text Big Frank</a><a class="btn chrome" href="tel:' + esc(cell) + '">Call ' + esc(W.textDisplay || "") + "</a></div>" : "") +
       '</div></div>' + fold("Why contractors buy from us", WHY.length + " reasons", '<ul class="why">' + WHY.map(function (x) { return "<li><b>" + x[0] + "</b> " + x[1] + "</li>"; }).join("") + "</ul>", "foldwhy") + "</div></section>";
+  }
+  /* Frank's own page only. Other reps keep the shared store. myRep() is empty for him on purpose, so this checks the roster directly. */
+  function bossHere() { var r = repBySlug(me().rep); return !!(r && isBoss(r)); }
+  function frankLocal() {
+    var cell = W.textNumber || "", show = W.textDisplay || "", mail = W.orderEmail || "";
+    return '<section class="sec"><div class="wrap narrow"><div class="sec-head"><h2>Diamond blades in Milwaukee and Wisconsin</h2>' +
+      "<p>Frank Greco is General Manager of DBW WISCO, the Wisconsin division of Diamond Blade Warehouse. This page is his. Milwaukee and the rest of Wisconsin reach him here.</p></div>" +
+      "<p>Diamond blades and concrete saw blades, plus core bits and diamond chain, shipped same day or next. The lines contractors ask him for by name are Superblade G3, T-Rex, Dragon and Dragon Supreme. Tell him the material, the saw and the size.</p>" +
+      "<p>Text or call " + (cell && show ? '<a href="tel:' + esc(cell) + '">' + esc(show) + "</a>" : esc(show)) +
+      (mail ? ' or email <a href="mailto:' + esc(mail) + '">' + esc(mail) + "</a>" : "") + ".</p></div></section>";
   }
   function home() {
     var top = C.families.filter(function (f) { return f.rank < 99 && f.id.indexOf("eagle") !== 0 && f.cats.indexOf("core") < 0; }).slice(0, 16);
@@ -371,23 +381,23 @@
     var lines = LINES.map(function (L) {
       var fs = lineFams(L); if (!fs.length) return "";
       var from = Math.min.apply(null, fs.map(function (f) { return f.min; }));
-      return '<a class="linecard" href="#line-' + L.k + '"><span class="lc-art">' + L.img.map(function (id) { return FAM[id] && FAM[id].img ? '<img alt="" loading="lazy" src="img/' + esc(FAM[id].img) + '">' : ""; }).join("") + "</span><b>" + esc(L.n) + "</b><span>" + esc(L.s) + "</span><em>" + (HIDE ? "See the line" : "From " + money(from)) + " →</em></a>";
+      return '<a class="linecard" href="#line-' + L.k + '"><span class="lc-art">' + L.img.map(function (id) { return FAM[id] && FAM[id].img ? '<img alt="' + esc(FAM[id].n) + '" loading="lazy" src="img/' + esc(FAM[id].img) + '">' : ""; }).join("") + "</span><b>" + esc(L.n) + "</b><span>" + esc(L.s) + "</span><em>" + (HIDE ? "See the line" : "From " + money(from)) + " →</em></a>";
     }).join("");
     var r0 = repBySlug(me().rep);
     var T = (W.testimonials || []).filter(function (t) { return t && t.quote; });
     app.innerHTML =
       '<section class="hero"><div class="wrap"><div>' +
       (function () { var r = repBySlug(me().rep); var rf = store.get("ref", ""); return '<span class="pill"><i>★</i> ' + (r ? (r.title ? esc(r.name) + ", " + esc(r.title) : "Your salesman: " + esc(r.name)) : rf ? "Referred by " + esc(rf) : "A division of Diamond Blade Warehouse, LLC") + " <i>★</i></span>"; })() +
-      (r0 ? mineCard(r0) : "") + '<span class="kick">Simplified reorder</span>' +
-      "<h1>The right blade. Right now.</h1>" +
-      '<p class="sub">Tell us what you cut. We ship it anywhere in the USA, same day or next. <b>Your blades, your price, 60 seconds.</b></p>' +
+      (r0 ? mineCard(r0) : "") +       '<span class="kick">Simplified reorder</span>' +
+      "<h1>Diamond blades. Right now.</h1>" +
+      '<p class="sub">' + ((myRep() && myRep().national) ? "Diamond blades and concrete saw blades, shipped anywhere in the USA, same day or next. " : "Diamond blades for Milwaukee and Wisconsin. Same day or next, anywhere in the USA. ") + "<b>Your blades, your price, 60 seconds.</b></p>" +
       '<div class="herocta"><a class="btn gold herogo shine" href="#reorder">Reorder my blades</a><a class="btn chrome" href="#finder">Find my blade</a></div>' + acctBox() +
       welcomeBack() + (!lastOrder() && !repBySlug(me().rep) ? '<div class="newhere"><b>New here?</b><span>Text a photo of your old blade, or tell us the size and how many. A real rep texts you back with your price.</span><div class="mine-act"><button class="btn gold sm" data-photo>Text a photo of my blade</button><button class="btn chrome sm" data-pricing>Get my price</button></div></div>' : "") +
       '<div class="doors">' +
-      '<a class="door d3 withav" href="#ask"><img alt="" src="' + askImg() + '"><div><b>Ask ' + esc(WHO()) + "</b><span>Not sure? Get " + esc(SAYER()) + "’s pick in 3 taps.</span></div><em>→</em></a>" +
+      '<a class="door d3 withav" href="#ask"><img alt="' + esc(SAYER()) + '" src="' + askImg() + '"><div><b>Ask ' + esc(WHO()) + "</b><span>Not sure? Get " + esc(SAYER()) + "’s pick in 3 taps.</span></div><em>→</em></a>" +
       "</div>" +
       '</div><div class="art">' + (myRep() && myRep().national ? '<figure class="natlart"><img src="brand/reps/' + esc(String(myRep().photo).replace(/\.webp$/, "-lg.webp")) + '" alt="' + esc(myRep().name) + '" width="360" height="360"><figcaption><b>' + esc(myRep().name) + "</b><span>" + esc(myRep().title) + "</span><small>Diamond Blade Warehouse</small></figcaption></figure>" : '<img class="logo" src="brand/logo.webp" alt="DBW WISCO, a division of Diamond Blade Warehouse" width="430" height="458">') +
-      '<div class="stage"><div class="lineup">' + line.map(function (n) { return '<img alt="" src="brand/lineup/' + n + '.webp">'; }).join("") + "</div></div></div></div></section>" +
+      '<div class="stage"><div class="lineup">' + line.map(function (n) { var alt = { dragon: "Dragon diamond blade", "superblade-g3": "Superblade G3 diamond blade", "dragon-supreme": "Dragon Supreme diamond blade", "superblade-arrow": "Superblade Arrow diamond blade", "zenesis-green-kut-purple": "Zenesis Green Kut Purple blade" }; return '<img alt="' + esc(alt[n] || n) + '" src="brand/lineup/' + n + '.webp">'; }).join("") + "</div></div></div></div></section>" +
 
       cpfBlock() +
       (PROMO_ON ? '<section class="promoband"><div class="wrap">' + promoBar() + "</div></section>" : "") +
@@ -400,6 +410,7 @@
       '<section class="sec deal"><div class="wrap narrow"><div class="sec-head"><h2>Need a saw?</h2><p>Bundle a saw with your blades. One package price, one invoice. Your rep builds it and confirms your total.</p></div><div class="center"><a class="btn chrome shine" href="#saw-deal">Build my saw package</a><a class="btn ghost" href="#saw-deal" data-rentgo>Renting? Run the math</a></div></div></section>' +
 
       (myRep() ? "" : bigFrank()) +
+      (bossHere() ? frankLocal() : "") +
       '<section class="sec alt"><div class="wrap narrow"><div class="sec-head"><h2>Real people. Real relationships.</h2><p>It matters more than anything else we do.</p></div>' + fold("How we do business", "Six things you can count on", '<ul class="ppl">' +
       "<li><b>Like your salesperson? Keep buying from them.</b> Your account stays with the person who earned it.</li>" +
       "<li><b>Nobody here is a robot.</b> We don’t send our sales overseas. We don’t run auto-dialers. No AI bot is ever going to call you. When your phone rings, it’s one of us.</li>" +
@@ -546,7 +557,7 @@
   }
   function pickFams() { return C.families.filter(function (f) { return f.rank < 99 && f.id.indexOf("eagle") !== 0; }).slice(0, 14); }
   /* A blade button is the blade itself: its picture with the name under it. */
-  function btile(f, attr, on) { return '<button type="button" class="btile" ' + attr + '="' + f.id + '" aria-pressed="' + !!on + '">' + (f.img ? '<img loading="lazy" alt="" src="img/' + esc(f.img) + '">' : '<span class="noimg" aria-hidden="true"></span>') + "<span>" + esc(f.n) + "</span></button>"; }
+  function btile(f, attr, on) { return '<button type="button" class="btile" ' + attr + '="' + f.id + '" aria-pressed="' + !!on + '">' + (f.img ? '<img loading="lazy" alt="' + esc(f.n) + '" src="img/' + esc(f.img) + '">' : '<span class="noimg" aria-hidden="true"></span>') + "<span>" + esc(f.n) + "</span></button>"; }
   function pick3HTML() {
     var f = FAM[p3.f], v = f && p3.v ? findVar(f, p3.v) : null;
     return '<div class="p3s"><b class="p3h"><i>1</i> Pick your blade</b><label class="p3type"><span>Show me</span><select id="p3tab" aria-label="Type of blade">' + P3TABS.filter(function (x) { return x[0] === "top" || p3List(x[0]).length; }).map(function (x) { return '<option value="' + x[0] + '"' + (p3.tab === x[0] ? " selected" : "") + ">" + esc(x[1]) + "</option>"; }).join("") + '</select></label><div class="btiles" id="p3blades">' + p3List(p3.tab).map(function (x) { return btile(x, "data-pf", p3.f === x.id); }).join("") + "</div></div>" +
@@ -759,7 +770,7 @@
       '<div class="rs"><label for="r-days">Days you rent in a month <b id="r-days-o">8</b></label><input id="r-days" type="range" min="1" max="25" step="1" value="8"></div>' +
       '<input type="hidden" id="r-price" value=""><div id="rout" class="ccout"></div></div>';
   }
-  function dfamDraw() { var f = FAM[$("#dfam").value], b = $("[data-dfamopen]"); if (!f || !b) return; b.innerHTML = (f.img ? '<img alt="" src="img/' + esc(f.img) + '">' : "") + "<span><small>Your blade</small><b>" + esc(f.n) + '</b></span><em>Change ›</em>'; $$("#dfamgrid [data-dfam]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.dfam === f.id); }); }
+  function dfamDraw() { var f = FAM[$("#dfam").value], b = $("[data-dfamopen]"); if (!f || !b) return; b.innerHTML = (f.img ? '<img alt="' + esc(f.n) + '" src="img/' + esc(f.img) + '">' : "") + "<span><small>Your blade</small><b>" + esc(f.n) + '</b></span><em>Change ›</em>'; $$("#dfamgrid [data-dfam]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.dfam === f.id); }); }
   function fillDealVars() {
     var f = FAM[$("#dfam").value]; if (!f) return;
     var vs = f.vars.filter(function (v) { return v[5]; }), d = vs.filter(function (v) { return v[2] === 14; })[0] || defVar(f, vs);
@@ -1448,7 +1459,7 @@
     $$("[data-mail-btn]").forEach(function (a) { a.href = "mailto:" + mail; a.textContent = "Email " + who; a.hidden = noMail; });
     $$("[data-askname]").forEach(function (a) { a.textContent = "Ask " + who; }); var bfl = $("#bf"); if (bfl) bfl.classList.toggle("longn", String(who).length > 7);
     $$("[data-sayname]").forEach(function (a) { a.textContent = (r ? who : "Big " + FRANK) + " says"; });
-    $$("[data-askimg]").forEach(function (a) { a.src = askImg(); a.classList.add("repface"); });
+    $$("[data-askimg]").forEach(function (a) { a.src = askImg(); a.alt = r ? r.name : "Frank Greco"; a.classList.add("repface"); });
     var bfa = $("#bf"); if (bfa) bfa.setAttribute("aria-label", (r ? who : "Big " + FRANK) + " says");
     $$(".footmgr").forEach(function (fm) { if (fm.firstChild && fm.firstChild.nodeType === 3) fm.firstChild.textContent = noMail ? "Text or call " : "Text, call or email "; });
     $$("[data-mgr]").forEach(function (a) { a.textContent = r ? r.name + ", " + (r.title || "your rep") : (W.managerName || "Frank") + ", " + (W.managerTitle || ""); });

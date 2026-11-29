@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Disallow: /team/
+
+Sitemap: https://dbwwisco.com/sitemap.xml

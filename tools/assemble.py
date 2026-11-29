@@ -2,13 +2,15 @@
 """Assemble index.html from page_body.html.  Optional: --preview OUT.html writes a
 body-only copy with CSS/JS inlined (used for the private Claude preview page)."""
 import os, sys
+import rep_pages
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)   # the site is the repository root
-TITLE = "DBW WISCO Blade Shop"
+TITLE = "Diamond blades in Milwaukee and Wisconsin | DBW WISCO"
 # Where the store is served. Text-message link previews need a full address for the picture.
 # Change this if the store moves to its own domain.
 SITE_URL = "https://dbwwisco.com/"
-DESC = "Reorder diamond blades, core bits and chain from DBW WISCO, a division of Diamond Blade Warehouse. Shipping nationwide. Pick your material, pick your saw, send the order to your rep."
+DESC = "Diamond blades and concrete saw blades for Milwaukee and Wisconsin from DBW WISCO, a division of Diamond Blade Warehouse. Superblade G3, T-Rex, Dragon, Dragon Supreme."
+OG_TITLE = TITLE
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Montserrat:wght@500;600;700;800;900&display=swap">'
 body = open(os.path.join(HERE, "page_body.html"), encoding="utf8").read()
 ver = str(int(max(os.path.getmtime(os.path.join(SITE, f)) for f in ["app.js", "app.css", "catalog.js", "config.js"] + [os.path.join("brand", "reps", x) for x in os.listdir(os.path.join(SITE, "brand", "reps"))])))   # a new rep picture is a new build too
@@ -16,15 +18,17 @@ ver = str(int(max(os.path.getmtime(os.path.join(SITE, f)) for f in ["app.js", "a
 full = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{TITLE}</title>
 <meta name="description" content="{DESC}">
-<meta property="og:title" content="DBW WISCO: the right blade, right now">
+<meta property="og:title" content="{OG_TITLE}">
 <meta property="og:description" content="{DESC}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE_URL}">
 <link rel="canonical" href="{SITE_URL}">
+<script type="application/ld+json" id="seo-ld">{rep_pages.home_jsonld()}</script>
 <meta property="og:image" content="{SITE_URL}brand/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -49,7 +53,6 @@ full = f"""<!DOCTYPE html>
 open(os.path.join(SITE, "index.html"), "w", encoding="utf8").write(full)
 open(os.path.join(SITE, "version.txt"), "w", encoding="utf8").write(ver + "\n")   # lets an open phone notice a newer build
 print("wrote index.html")
-import rep_pages
 print("rep pages:", ", ".join(rep_pages.build(SITE_URL, full)))
 
 if "--preview" in sys.argv:
