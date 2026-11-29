@@ -4,7 +4,7 @@ window.WISCO = {
   // Every order, pricing request and question lands here.
   orderEmail: "fgreco@diamondbladewarehouse.com",
   managerName: "Frank Greco",
-  managerTitle: "General Manager of the Wisconsin division",
+  managerTitle: "General Sales Manager of the Wisconsin division",
   salesManager: "Adam West, Sales Manager",
 
   // How prices work on the site.

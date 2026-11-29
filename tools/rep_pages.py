@@ -110,7 +110,7 @@ def phone_bits(cell):
 def manager():
     pretty, tel, schema = phone_bits(grab_setting("textNumber"))
     return dict(name=grab_setting("managerName") or "Frank Greco",
-                title=grab_setting("managerTitle") or "General Manager of the Wisconsin division",
+                title=grab_setting("managerTitle") or "General Sales Manager of the Wisconsin division",
                 email=grab_setting("orderEmail"), pretty=grab_setting("textDisplay") or pretty,
                 tel=tel, schema=schema)
 
@@ -224,7 +224,7 @@ def rep_crawl(r):
         inner = """<article class="about-fallback" id="about">
   <h1>Diamond blades. Right now.</h1>
   <h2>Frank Greco, diamond blades in Milwaukee and Wisconsin</h2>
-  <p>Frank Greco is General Manager of DBW WISCO, the Wisconsin division of Diamond Blade Warehouse. This page is his. Text, call or email him and the note comes straight to Frank.</p>
+  <p>Frank Greco is General Sales Manager of DBW WISCO, the Wisconsin division of Diamond Blade Warehouse. This page is his. Text, call or email him and the note comes straight to Frank.</p>
   <p>He covers diamond blades and concrete saw blades for Milwaukee and the rest of Wisconsin, and ships the rest of the country same day or next. Core bits and diamond chain too.</p>
   <p>The blades contractors ask him for by name are %s. Tell him the material, the saw and the size.</p>
   <p>Text or call <a href="tel:%s">%s</a> or email <a href="mailto:%s">%s</a>.</p>

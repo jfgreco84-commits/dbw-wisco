@@ -370,7 +370,7 @@
   function frankLocal() {
     var cell = W.textNumber || "", show = W.textDisplay || "", mail = W.orderEmail || "";
     return '<section class="sec"><div class="wrap narrow"><div class="sec-head"><h2>Diamond blades in Milwaukee and Wisconsin</h2>' +
-      "<p>Frank Greco is General Manager of DBW WISCO, the Wisconsin division of Diamond Blade Warehouse. This page is his. Milwaukee and the rest of Wisconsin reach him here.</p></div>" +
+      "<p>Frank Greco is General Sales Manager of DBW WISCO, the Wisconsin division of Diamond Blade Warehouse. This page is his. Milwaukee and the rest of Wisconsin reach him here.</p></div>" +
       "<p>Diamond blades and concrete saw blades, plus core bits and diamond chain, shipped same day or next. The lines contractors ask him for by name are Superblade G3, T-Rex, Dragon and Dragon Supreme. Tell him the material, the saw and the size.</p>" +
       "<p>Text or call " + (cell && show ? '<a href="tel:' + esc(cell) + '">' + esc(show) + "</a>" : esc(show)) +
       (mail ? ' or email <a href="mailto:' + esc(mail) + '">' + esc(mail) + "</a>" : "") + ".</p></div></section>";
