@@ -1,7 +1,7 @@
 {
  "name": "DBW WISCO Blade Shop",
  "short_name": "DBW WISCO",
- "description": "Diamond blades and concrete saw blades for Milwaukee and Wisconsin from DBW WISCO, a division of Diamond Blade Warehouse.",
+ "description": "Diamond blades shipped nationwide from DBW WISCO, a division of Diamond Blade Warehouse.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

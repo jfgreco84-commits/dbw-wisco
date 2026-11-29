@@ -365,16 +365,6 @@
       (cell ? '<div class="mine-act"><a class="btn gold shine" href="sms:' + esc(cell) + '">Text Big Frank</a><a class="btn chrome" href="tel:' + esc(cell) + '">Call ' + esc(W.textDisplay || "") + "</a></div>" : "") +
       '</div></div>' + fold("Why contractors buy from us", WHY.length + " reasons", '<ul class="why">' + WHY.map(function (x) { return "<li><b>" + x[0] + "</b> " + x[1] + "</li>"; }).join("") + "</ul>", "foldwhy") + "</div></section>";
   }
-  /* Frank's own page only. Other reps keep the shared store. myRep() is empty for him on purpose, so this checks the roster directly. */
-  function bossHere() { var r = repBySlug(me().rep); return !!(r && isBoss(r)); }
-  function frankLocal() {
-    var cell = W.textNumber || "", show = W.textDisplay || "", mail = W.orderEmail || "";
-    return '<section class="sec"><div class="wrap narrow"><div class="sec-head"><h2>Diamond blades in Milwaukee and Wisconsin</h2>' +
-      "<p>Frank Greco is General Sales Manager of DBW WISCO, the Wisconsin division of Diamond Blade Warehouse. This page is his. Milwaukee and the rest of Wisconsin reach him here.</p></div>" +
-      "<p>Diamond blades and concrete saw blades, plus core bits and diamond chain, shipped same day or next. The lines contractors ask him for by name are Superblade G3, T-Rex, Dragon and Dragon Supreme. Tell him the material, the saw and the size.</p>" +
-      "<p>Text or call " + (cell && show ? '<a href="tel:' + esc(cell) + '">' + esc(show) + "</a>" : esc(show)) +
-      (mail ? ' or email <a href="mailto:' + esc(mail) + '">' + esc(mail) + "</a>" : "") + ".</p></div></section>";
-  }
   function home() {
     var top = C.families.filter(function (f) { return f.rank < 99 && f.id.indexOf("eagle") !== 0 && f.cats.indexOf("core") < 0; }).slice(0, 16);
     var line = ["dragon", "superblade-g3", "dragon-supreme", "superblade-arrow", "zenesis-green-kut-purple"];
@@ -389,8 +379,8 @@
       '<section class="hero"><div class="wrap"><div>' +
       (function () { var r = repBySlug(me().rep); var rf = store.get("ref", ""); return '<span class="pill"><i>★</i> ' + (r ? (r.title ? esc(r.name) + ", " + esc(r.title) : "Your salesman: " + esc(r.name)) : rf ? "Referred by " + esc(rf) : "A division of Diamond Blade Warehouse, LLC") + " <i>★</i></span>"; })() +
       (r0 ? mineCard(r0) : "") +       '<span class="kick">Simplified reorder</span>' +
-      "<h1>Diamond blades. Right now.</h1>" +
-      '<p class="sub">' + ((myRep() && myRep().national) ? "Diamond blades and concrete saw blades, shipped anywhere in the USA, same day or next. " : "Diamond blades for Milwaukee and Wisconsin. Same day or next, anywhere in the USA. ") + "<b>Your blades, your price, 60 seconds.</b></p>" +
+      "<h1>The right blade. Right now.</h1>" +
+      '<p class="sub">Tell us what you cut. We ship it anywhere in the USA, same day or next. <b>Your blades, your price, 60 seconds.</b></p>' +
       '<div class="herocta"><a class="btn gold herogo shine" href="#reorder">Reorder my blades</a><a class="btn chrome" href="#finder">Find my blade</a></div>' + acctBox() +
       welcomeBack() + (!lastOrder() && !repBySlug(me().rep) ? '<div class="newhere"><b>New here?</b><span>Text a photo of your old blade, or tell us the size and how many. A real rep texts you back with your price.</span><div class="mine-act"><button class="btn gold sm" data-photo>Text a photo of my blade</button><button class="btn chrome sm" data-pricing>Get my price</button></div></div>' : "") +
       '<div class="doors">' +
@@ -410,7 +400,6 @@
       '<section class="sec deal"><div class="wrap narrow"><div class="sec-head"><h2>Need a saw?</h2><p>Bundle a saw with your blades. One package price, one invoice. Your rep builds it and confirms your total.</p></div><div class="center"><a class="btn chrome shine" href="#saw-deal">Build my saw package</a><a class="btn ghost" href="#saw-deal" data-rentgo>Renting? Run the math</a></div></div></section>' +
 
       (myRep() ? "" : bigFrank()) +
-      (bossHere() ? frankLocal() : "") +
       '<section class="sec alt"><div class="wrap narrow"><div class="sec-head"><h2>Real people. Real relationships.</h2><p>It matters more than anything else we do.</p></div>' + fold("How we do business", "Six things you can count on", '<ul class="ppl">' +
       "<li><b>Like your salesperson? Keep buying from them.</b> Your account stays with the person who earned it.</li>" +
       "<li><b>Nobody here is a robot.</b> We don’t send our sales overseas. We don’t run auto-dialers. No AI bot is ever going to call you. When your phone rings, it’s one of us.</li>" +

@@ -124,11 +124,10 @@ def org_node():
         "url": "https://dbwwisco.com/",
         "logo": "https://dbwwisco.com/brand/logo.webp",
         "image": "https://dbwwisco.com/brand/share.jpg",
-        "description": "DBW WISCO is the Wisconsin division of Diamond Blade Warehouse. Diamond blades, concrete saw blades, core bits and diamond chain, shipped same day or next.",
+        "description": "Diamond blades shipped nationwide from DBW WISCO, a division of Diamond Blade Warehouse. Core bits and diamond chain, same day or next.",
         "telephone": m["schema"],
         "email": m["email"],
         "parentOrganization": {"@type": "Organization", "name": "Diamond Blade Warehouse, LLC", "foundingDate": "1987"},
-        "areaServed": [{"@type": "State", "name": "Wisconsin"}, {"@type": "City", "name": "Milwaukee"}],
         "employee": {"@id": "https://dbwwisco.com/frankgreco/#frank"},
         "knowsAbout": ["diamond blades", "concrete saw blades", "Superblade G3", "T-Rex", "Dragon", "Dragon Supreme"],
     }
@@ -159,8 +158,6 @@ def home_jsonld():
 
 
 def rep_title_text(r):
-    if "frank" in r["slug"]:
-        return "Frank Greco, diamond blades in Milwaukee and Wisconsin | DBW WISCO"
     if r.get("title"):
         return "%s, %s, Diamond Blade Warehouse" % (r["name"], r["title"])
     return "%s, your blade guy at DBW WISCO" % r["name"]
@@ -168,14 +165,13 @@ def rep_title_text(r):
 
 def rep_description(r):
     if "frank" in r["slug"]:
-        m = manager()
-        return "Frank Greco sells diamond blades and concrete saw blades in Milwaukee and Wisconsin for DBW WISCO. Call %s or email %s." % (m["pretty"], m["email"])
+        return "Reorder diamond blades in 60 seconds. Diamond blades shipped nationwide. Your order goes straight to Big Frank Greco."
     pretty, _tel, _schema = phone_bits(r.get("cell"))
     email = r.get("email") or ""
     tail = (" Call %s or email %s." % (pretty, email)) if pretty and email else ((" Call %s." % pretty) if pretty else "")
     if r.get("national"):
         return "%s, %s at Diamond Blade Warehouse. Diamond blades and concrete saw blades, shipped nationwide.%s" % (r["name"], r.get("title") or "Diamond Blade Warehouse", tail)
-    return "%s is your blade guy at DBW WISCO in Wisconsin. Diamond blades and concrete saw blades, plus core bits and chain.%s" % (r["name"], tail)
+    return "%s is your blade guy at DBW WISCO. Diamond blades shipped nationwide, plus core bits and chain.%s" % (r["name"], tail)
 
 
 def rep_jsonld(r, site_url):
@@ -222,11 +218,9 @@ def rep_crawl(r):
     if "frank" in r["slug"]:
         m = manager()
         inner = """<article class="about-fallback" id="about">
-  <h1>Diamond blades. Right now.</h1>
-  <h2>Frank Greco, diamond blades in Milwaukee and Wisconsin</h2>
-  <p>Frank Greco is General Sales Manager of DBW WISCO, the Wisconsin division of Diamond Blade Warehouse. This page is his. Text, call or email him and the note comes straight to Frank.</p>
-  <p>He covers diamond blades and concrete saw blades for Milwaukee and the rest of Wisconsin, and ships the rest of the country same day or next. Core bits and diamond chain too.</p>
-  <p>The blades contractors ask him for by name are %s. Tell him the material, the saw and the size.</p>
+  <h1>The right blade. Right now.</h1>
+  <p>Big Frank Greco, your blade guy at DBW WISCO. Diamond blades shipped nationwide. Your order goes straight to him.</p>
+  <p>Frank Greco, General Sales Manager of the Wisconsin division. The blades contractors ask him for by name are %s.</p>
   <p>Text or call <a href="tel:%s">%s</a> or email <a href="mailto:%s">%s</a>.</p>
   %s
 </article>""" % (PRODUCTS, html.escape(m["tel"]), html.escape(m["pretty"]), html.escape(m["email"]), html.escape(m["email"]), crawl_links())
@@ -236,7 +230,7 @@ def rep_crawl(r):
         email = r.get("email") or ""
         contact = '<p>Text or call <a href="tel:%s">%s</a> or email <a href="mailto:%s">%s</a>.</p>' % (html.escape(tel), html.escape(pretty), html.escape(email), html.escape(email))
         inner = """<article class="about-fallback" id="about">
-  <h1>Diamond blades. Right now.</h1>
+  <h1>The right blade. Right now.</h1>
   <h2>%s, %s</h2>
   <p>%s is %s at Diamond Blade Warehouse. Order diamond blades, concrete saw blades, core bits and diamond chain. Shipped same day or next.</p>
   <p>Lines include %s.</p>
@@ -250,9 +244,9 @@ def rep_crawl(r):
         email = r.get("email") or ""
         contact = '<p>Text or call <a href="tel:%s">%s</a> or email <a href="mailto:%s">%s</a>.</p>' % (html.escape(tel), html.escape(pretty), html.escape(email), html.escape(email)) if pretty and email else ""
         inner = """<article class="about-fallback" id="about">
-  <h1>Diamond blades. Right now.</h1>
+  <h1>The right blade. Right now.</h1>
   <h2>%s at DBW WISCO</h2>
-  <p>%s takes diamond blade and concrete saw blade orders for DBW WISCO, the Wisconsin division of Diamond Blade Warehouse. Core bits and diamond chain too.</p>
+  <p>%s takes diamond blade and concrete saw blade orders for DBW WISCO, a division of Diamond Blade Warehouse. Diamond blades shipped nationwide. Core bits and diamond chain too.</p>
   <p>Lines include %s. Tell %s the material, the saw and the size.</p>
   %s
   %s
