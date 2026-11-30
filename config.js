@@ -24,7 +24,9 @@ window.WISCO = {
   //   "both"    = every email and every text goes to you AND the customer's rep, together.
   //   "manager" = every text and every email comes to you. The customer's rep is copied on the email.
   //   "rep"     = it goes to the rep. You are copied on the email, and texts go to the rep's cell.
-  ordersTo: "both",
+  //   "reponly" = it goes to the customer's rep and nobody else. No copy, no group text, no other name on a rep's page.
+  //               With no rep picked (the main page) it still comes to you.
+  ordersTo: "reponly",
   // Accounts with no activity for this many days are yours to reassign. Printed on every order as a reminder.
   inactiveDays: 18,
 
