@@ -872,7 +872,7 @@ body:has(#dock:not([hidden])) .bf { bottom: calc(var(--dockh, 110px) + 26px) !im
 
 /* v54: a long first name still fits the small buttons on a phone */
 .mine .mine-act .btn i { font-style: normal }
-@media (max-width: 480px) { .mine.longn .mine-act .btn .nm { display: none } }
+@media (max-width: 480px) { .mine.longn .mine-act .btn { white-space: normal; line-height: 1.15; height: auto; min-height: 44px; padding-block: 6px } }
 .bf.longn .bf-av em { font-size: 9px; letter-spacing: .02em; padding-inline: 7px }
 
 /* v55: a two-part title sits on two lines under the company name */
@@ -889,3 +889,11 @@ body:has(#dock:not([hidden])) .bf { bottom: calc(var(--dockh, 110px) + 26px) !im
 .about-fallback p, .about-fallback li { font: 600 17px/1.55 var(--sans); color: var(--ink); }
 .about-fallback ul { padding-left: 1.2em; }
 html.js .about-fallback { display: none !important; }
+.mine .mine-re { grid-column: 1 / -1; display: flex; justify-content: center; text-align: center; }
+@media (min-width: 861px) {
+  .bf { left: auto; right: 24px; bottom: 24px; }
+  .bf-av { order: 1; }
+  .bf-bub { border-radius: 16px 16px 4px 16px; }
+}
+.sendaddr { margin: 8px 0 0; font: 700 15px/1.4 var(--sans); color: var(--navy-2); }
+.sendaddr .sel { user-select: all; }

@@ -211,7 +211,8 @@
   function varsFor(f, saw) { var a = f.vars.filter(function (v) { return inSaw(v, saw); }); return a.length ? a : f.vars; }
   function defVar(f, vs) { var pref = f.cats.indexOf("highspeed") >= 0 ? 14 : (f.cats.indexOf("small") >= 0 ? 4.5 : null); for (var i = 0; i < vs.length; i++) if (pref && vs[i][2] === pref) return vs[i]; return vs[0]; }
   function stars(r) { return '<span class="stars" style="--p:' + (r / 5 * 100) + '%" role="img" aria-label="' + r + ' out of 5"></span>'; }
-  function pic(f) { return '<span class="pic ' + (f.img ? "" : "none") + '">' + (f.img ? '<img loading="lazy" alt="' + esc(f.n) + '" src="img/' + esc(f.img) + '">' : "") + "</span>"; }
+  function shot(f) { return f.img || (f.id === "gas-cut-off-saws" ? "superblade-g3.webp" : ""); }
+  function pic(f) { var img = shot(f); return '<span class="pic ' + (img ? "" : "none") + '">' + (img ? '<img loading="lazy" alt="' + esc(f.n) + '" src="img/' + esc(img) + '">' : "") + "</span>"; }
   /* Any number goes in the box. The buttons under it name the price breaks and set the box. One button adds to the cart. */
   function howMany(setAttr, goAttr) {
     return '<div class="qhow2"><div class="qadd">' + qtyHTML(1) + '<button type="button" class="btn gold qgo" ' + goAttr + '>Add to cart</button></div>' +
@@ -326,7 +327,9 @@
   function prettyPhone(c) { var d = String(c || "").replace(/\D/g, "").slice(-10); return d.length === 10 ? "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6) : ""; }
   function mineCard(r) {
     var cell = r.cell || W.textNumber || "", mail = r.email || (isBoss(r) ? W.orderEmail || "" : ""), who = isBoss(r) ? FRANK : repFirst(r);
-    return '<div class="mine' + (r.national ? " natl" : "") + (String(who).length > 7 ? " longn" : "") + '">' + (r.photo ? '<img alt="' + esc(r.name) + '" src="brand/reps/' + esc(r.photo) + '">' : '<span class="av">' + esc(initials(r.name)) + "</span>") +
+    return '<div class="mine' + (r.national ? " natl" : "") + (String(who).length > 7 ? " longn" : "") + '">' +
+      '<a class="btn gold sm mine-re" href="#reorder">Reorder my blades</a>' +
+      (r.photo ? '<img alt="' + esc(r.name) + '" src="brand/reps/' + esc(r.photo) + '">' : '<span class="av">' + esc(initials(r.name)) + "</span>") +
       '<div class="mine-id"><b>' + esc(isBoss(r) ? "Big Frank" : r.name) + "</b><span>" + esc(r.title || "Your Blade Guy") + "</span>" + (prettyPhone(cell) ? '<a class="mine-num" href="tel:' + esc(cell) + '">' + prettyPhone(cell) + "</a>" : "") + "<small>Goes straight to " + esc(String(who).replace(/\.$/, "")) + (isBoss(r) ? " himself" : "") + ". Nothing automated. No AI bots.</small>" + (isBoss(r) ? '<small class="mine-247">My phone is on 24/7. Need bailing out past midnight? I’ll expect a big order in the morning.</small>' : "") + "</div>" +
       '<div class="mine-act">' + (cell ? '<a class="btn chrome sm" href="sms:' + esc(cell) + '"><i>Text<i class="nm"> ' + esc(who) + "</i></i></a>" : "") + (mail ? '<a class="btn chrome sm" href="mailto:' + esc(mail) + '"><i>Email<i class="nm"> ' + esc(who) + "</i></i></a>" : "") + (cell ? '<a class="btn chrome sm" href="tel:' + esc(cell) + '"><i>Call<i class="nm"> ' + esc(who) + "</i></i></a>" : "") + '</div><button type="button" class="mine-x" data-norep>Not your rep? Tap here</button></div>';
   }
@@ -915,6 +918,7 @@
     else if (h === "#cost") { costScreen(); bfShow("cost"); }
     else if (h.indexOf("#line-") === 0) { lineScreen(h.slice(6)); setNav(""); bfShow("line"); }
     else { home(); bfShow("home"); }
+    if (window.requestAnimationFrame) requestAnimationFrame(parkAsk);
   }
 
   /* ---------- floating Big Frank ---------- */
@@ -928,6 +932,7 @@
   var HOMEQ = QUIP.home.slice().sort(function () { return Math.random() - 0.5; });
   function bfShow(ctx) { if (ctx) { bfCtx = ctx; bfI = 0; } var a = bfLines(); a = a.concat(HOMEQ.filter(function (q) { return a.indexOf(q) < 0 && !(myRep() && /since 2002/.test(q)); })); $("#bfp").textContent = a[bfI % a.length]; }
   var lastY = 0; window.addEventListener("scroll", function () { var y = window.scrollY, el = $("#bf"); if (Math.abs(y - lastY) < 12) return; el.classList.toggle("away", y > lastY && y > 160); lastY = y; }, { passive: true });
+  window.addEventListener("resize", function () { parkAsk(); });
   function bfOpen(open) { $("#bf").classList.toggle("open", open); store.set("bf", open ? 1 : 0); }
 
   /* ---------- cart ---------- */
@@ -1151,9 +1156,12 @@
     store.set("me", { name: o.name, company: o.company, phone: o.phone, email: o.email, rep: o.rep, pay: o.pay === PAY0 ? "" : o.pay, acct: o.acct, addr: o.addr, city: o.city, state: o.state, zip: o.zip, sent: mode === "order" || me().sent ? 1 : 0 });
     if (mode === "order" && t.lines.length) store.set("last", { date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }), items: cart.slice() });
     var m = $("#sentmsg"); m.hidden = false; var refLine = ordRef && (mode === "order" || mode === "saw" || mode === "pricing") ? " <span class=\"bigref\">Reference <b class=\"sel\">" + ordRef + "</b> · screenshot this</span>" : "";
+    var lead = how === "sms" ? "Last step: hit Send in your messages app." : "Last step: hit Send in your email app.";
+    var addr = how === "email" ? ((route2(o.rep).to || mailShow() || "")) : "";
     m.innerHTML = how === "posted" ? "<b>Sent.</b><span>A real person has it. Expect a call or text back." + refLine + "</span>"
       : how === "copied" ? "<b>Copied.</b><span>Paste it into a text or email to " + esc(WHO()) + "." + refLine + "</span>"
-        : "<b>Order prepared. It is not sent yet.</b><span>Hit Send in your " + (how === "sms" ? "messages" : "email") + " app. It’s already written for you. Once it’s sent, " + esc(WHO()) + " " + backV(1) + " with your price. If nothing opened, tap Copy and paste it to " + esc(how === "sms" ? cellShow() : mailShow()) + "." + refLine + "</span>";
+        : "<b>" + lead + "</b><span>Order prepared. It is not sent yet. It’s already written for you. Once it’s sent, " + esc(WHO()) + " " + backV(1) + " with your price. If nothing opened, tap Copy and paste it to " + esc(how === "sms" ? cellShow() : (addr || mailShow())) + "." + refLine + "</span>"
+          + (addr ? '<p class="sendaddr">No email app on this computer? Copy this address and paste the order there.</p><p class="sendaddr"><b class="sel" id="sendaddr">' + esc(addr) + '</b></p><button type="button" class="btn ghost-d sm" data-copyaddr>Copy the email address</button>' : "");
     if (mode === "order" || mode === "saw") m.innerHTML += '<div class="aftersend"><span>Want ' + esc(RW.review) + '?</span><button type="button" class="btn blue sm" data-review>Leave a review</button><button type="button" class="btn ghost-d sm" data-refer>Refer a contractor</button></div>';
     if (mode === "order" && t.lines.length) m.innerHTML += '<div class="aftersend"><span>Don’t run out mid-job.</span><button type="button" class="btn ghost-d sm" data-remind>Remind me to reorder in 30 days</button></div>';
     m.scrollIntoView({ block: "nearest" });
@@ -1346,7 +1354,7 @@
     if (t.closest("[data-quicksms]")) {
       if (!cartLines().length) return; mode = "order"; ordRef = newRef(); var qo = quickOrder(), qt = buildText(qo), qr = route2(qo.rep);
       sms(qt, qr.cell); store.set("last", { date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }), items: cart.slice() });
-      var qm = $("#quickmsg"); if (qm) { qm.hidden = false; qm.innerHTML = "<b>Order prepared. It is not sent yet.</b> Hit Send in your messages app. Your reference: <b class=\"sel\">" + ordRef + "</b>"; }
+      var qm = $("#quickmsg"); if (qm) { qm.hidden = false; qm.innerHTML = "<b>Last step: hit Send in your messages app.</b> Order prepared. It is not sent yet. Your reference: <b class=\"sel\">" + ordRef + "</b>"; }
       return;
     }
     if (t.closest("[data-tosend]")) { extras.stock = $("#xstock").checked; openSend("order"); return; }
@@ -1359,6 +1367,7 @@
     if (t.closest("[data-reorder]")) { var last = lastOrder(); if (last) { last.items.forEach(function (c) { if (FAM[c.f] && findVar(FAM[c.f], c.v)) addToCart(c.f, c.v, c.q); }); renderCart(); $("#cart").showModal(); } return; }
     if (t.closest("[data-email]")) { sendEmail(); return; }
     if (t.closest("[data-sms]")) { if (needName("sms")) return; var fo = formData(); sms(buildText(fo), route2(fo.rep).cell); afterSend("sms"); return; }
+    if (t.closest("[data-copyaddr]")) { var ad = $("#sendaddr"); copyText(ad ? ad.textContent : mailShow(), function () { toast("Email address copied"); }); return; }
     if (t.closest("[data-copy]")) { if (needName()) return; copyText(buildText(formData()), function () { afterSend("copied"); }); return; }
     if (t.closest("[data-share]")) { copyText(shareLink(), function () { toast("Reorder link copied. Text it to anyone."); }); return; }
     if ((el = t.closest("[data-fsms]"))) { sms(frankMsg(el.closest("[data-frank]").dataset.frank), route2(repBySlug(me().rep) ? me().rep : "").cell); return; }
@@ -1402,7 +1411,34 @@
 
   /* ---------- boot ---------- */
   /* The floating Ask button always sits above the cart bar, however tall the bar is. */
-  function dockLift() { var d = $("#dock"), h = d && !d.hidden ? d.offsetHeight : 0; document.documentElement.style.setProperty("--dockh", h + "px"); }
+  function dockLift() { var d = $("#dock"), h = d && !d.hidden ? d.offsetHeight : 0; document.documentElement.style.setProperty("--dockh", h + "px"); parkAsk(); }
+  /* Lift the Ask face only when it is sitting on a button. The corner stays the same otherwise. */
+  function parkAsk() {
+    var bf = $("#bf"); if (!bf) return;
+    var av = bf.querySelector(".bf-av"); if (!av) return;
+    bf.style.bottom = "";
+    var min = parseFloat(getComputedStyle(bf).bottom) || 16;
+    var dock = $("#dock");
+    if (dock && !dock.hidden) { var need = Math.ceil(dock.getBoundingClientRect().height) + 20; if (need > min) min = need; }
+    var bottom = min; bf.style.bottom = bottom + "px";
+    function covers() {
+      var rects = [av.getBoundingClientRect()];
+      var em = bf.querySelector("em"); if (em) rects.push(em.getBoundingClientRect());
+      var nodes = document.querySelectorAll("a, button");
+      for (var i = 0; i < nodes.length; i++) {
+        var b = nodes[i]; if (bf.contains(b) || b.closest("dialog")) continue;
+        var br = b.getBoundingClientRect();
+        if (br.width < 8 || br.height < 8 || br.bottom < 0 || br.top > innerHeight) continue;
+        for (var j = 0; j < rects.length; j++) {
+          var r = rects[j];
+          if (!(br.right < r.left + 2 || br.left > r.right - 2 || br.bottom < r.top + 2 || br.top > r.bottom - 2)) return true;
+        }
+      }
+      return false;
+    }
+    var n = 0;
+    while (covers() && n < 12 && bottom < innerHeight - 70) { n++; bottom += 22; bf.style.bottom = bottom + "px"; }
+  }
   window.addEventListener("resize", dockLift);
   /* The cart note is saved as it is typed, so it survives adding more items or closing the cart. */
   document.addEventListener("input", function (e) { if (e.target && e.target.id === "cnote") store.set("cnote", e.target.value.slice(0, 400)); });
@@ -1491,6 +1527,8 @@
     }).catch(function () {});
   })();
   route(); badge();
+  setTimeout(parkAsk, 400);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(parkAsk);
   if (P.get("tools")) location.hash = "#team";   /* the rep tools are not linked anywhere on the site */
   /* One link that opens a tool directly: ?go=cost lands on the cost per foot calculator (used in emails and texts).
      Every other link still opens on the home page. The go is dropped from the address so a refresh goes home. */

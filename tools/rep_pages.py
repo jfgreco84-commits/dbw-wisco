@@ -139,7 +139,7 @@ def frank_person():
         "@type": "Person",
         "@id": "https://dbwwisco.com/frankgreco/#frank",
         "name": m["name"],
-        "jobTitle": m["title"],
+        "jobTitle": "General Sales Manager",
         "telephone": m["schema"],
         "email": m["email"],
         "url": "https://dbwwisco.com/frankgreco/",
@@ -191,7 +191,7 @@ def rep_jsonld(r, site_url):
     else:
         works = {"@id": "https://dbwwisco.com/#business"}
         about = {"@id": "https://dbwwisco.com/#business"}
-    person = {"@type": "Person", "@id": url + "#person", "name": r["name"], "jobTitle": r.get("title") or "Sales", "url": url, "worksFor": works}
+    person = {"@type": "Person", "@id": url + "#person", "name": r["name"], "jobTitle": r.get("title") or "Sales Representative", "url": url, "worksFor": works}
     if schema:
         person["telephone"] = schema
     if r.get("email"):
@@ -325,7 +325,7 @@ def build(site_url, full=None):
         for nm in r.get("also", []):
             ad = os.path.join(SITE, nm); os.makedirs(ad, exist_ok=True)
             open(os.path.join(ad, "index.html"), "w", encoding="utf8").write(
-                '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+                '<!doctype html>\n<html lang="en"><head><script>if(location.protocol==="http:")location.replace("https://"+location.host+location.pathname+location.search+location.hash);</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                 '<meta name="robots" content="noindex, follow">'
                 '<title>%s</title><meta property="og:title" content="%s">'
                 '<meta property="og:image" content="%sbrand/share/%s.jpg"><meta name="twitter:card" content="summary_large_image">'

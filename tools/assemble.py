@@ -18,6 +18,7 @@ ver = str(int(max(os.path.getmtime(os.path.join(SITE, f)) for f in ["app.js", "a
 full = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
+<script>if(location.protocol==="http:")location.replace("https://"+location.host+location.pathname+location.search+location.hash);</script>
 <script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
