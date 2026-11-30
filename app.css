@@ -897,3 +897,14 @@ html.js .about-fallback { display: none !important; }
 }
 .sendaddr { margin: 8px 0 0; font: 700 15px/1.4 var(--sans); color: var(--navy-2); }
 .sendaddr .sel { user-select: all; }
+
+/* v56: on a computer that cannot text, say so and give two ways that work */
+.modal.notext { width: min(520px, 100vw); height: fit-content; max-height: min(92dvh, 100dvh); border-radius: 18px }
+.notext .btn.gold[data-ntmail] { background: linear-gradient(#FFE27A, #F2B400); color: #2A1E00; border: 2px solid #D99A00 }
+.nt-body { padding: 18px 18px 20px; display: grid; gap: 14px; overflow: auto }
+.nt-lead { margin: 0; font: 700 16px/1.4 var(--sans); color: var(--ink) }
+.nt-opt { display: grid; gap: 8px; padding: 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--mist) }
+.nt-opt > b { font: 900 15px var(--sans); color: var(--navy, #0B1F4D) }
+.nt-opt small { font: 600 13.5px/1.45 var(--sans); color: #44506b }
+.nt-num { font: 900 30px/1.1 var(--sans); letter-spacing: .02em; color: var(--navy, #0B1F4D) }
+.nt-any { justify-self: start; min-height: 44px }
