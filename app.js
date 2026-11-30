@@ -1158,7 +1158,7 @@
     store.set("me", { name: o.name, company: o.company, phone: o.phone, email: o.email, rep: o.rep, pay: o.pay === PAY0 ? "" : o.pay, acct: o.acct, addr: o.addr, city: o.city, state: o.state, zip: o.zip, sent: mode === "order" || me().sent ? 1 : 0 });
     if (mode === "order" && t.lines.length) store.set("last", { date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }), items: cart.slice() });
     var m = $("#sentmsg"); m.hidden = false; var refLine = ordRef && (mode === "order" || mode === "saw" || mode === "pricing") ? " <span class=\"bigref\">Reference <b class=\"sel\">" + ordRef + "</b> · screenshot this</span>" : "";
-    var lead = how === "sms" ? "Last step: hit Send in your messages app." : "Last step: hit Send in your email app.";
+    var lead = how === "sms" ? (canText() ? "Last step: hit Send in your messages app." : "Last step: email it, or text it from your phone.") : "Last step: hit Send in your email app.";
     var addr = how === "email" ? ((route2(o.rep).to || mailShow() || "")) : "";
     m.innerHTML = how === "posted" ? "<b>Sent.</b><span>A real person has it. Expect a call or text back." + refLine + "</span>"
       : how === "copied" ? "<b>Copied.</b><span>Paste it into a text or email to " + esc(WHO()) + "." + refLine + "</span>"
@@ -1200,9 +1200,33 @@
   function soloRep() { var r = myRep(); return r && r.solo ? r : null; }
   function nat(s) { var r = myRep(); return r && r.national ? String(s == null ? "" : s).replace(/(the )?DBW WISCO( site| store)?/g, function (m, the, tail) { return (the || "") + "Diamond Blade Warehouse" + (tail || ""); }) : s; }
   function mailto(to, subj, body, cc) { subj = nat(subj); body = nat(body); location.href = "mailto:" + (to || "").split(",").map(encodeURIComponent).join(",") + "?" + (cc && cc.length ? "cc=" + encodeURIComponent(cc.join(",")) + "&" : "") + "subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body); }
+  /* A phone or a Mac can open a text. A Windows or Linux computer cannot, so there we show the number, copy the message and offer email. */
+  function canText() { var ua = navigator.userAgent || ""; return /iPhone|iPad|iPod|Android|Mobile/i.test(ua) || /Macintosh|Mac OS X/.test(ua); }
+  function noText(body, cell) {
+    var one = String(cell || W.textNumber || "").split(",")[0], r = (W.reps || []).filter(function (x) { return x.cell && x.cell === one; })[0];
+    var boss = !r || isBoss(r), who = boss ? FRANK : repFirst(r), whoEnd = String(who).replace(/\.$/, ""), mail = boss ? (W.orderEmail || "") : (r.email || ""), num = prettyPhone(one), d = $("#notext");
+    if (!d) { d = document.createElement("dialog"); d.id = "notext"; d.className = "modal notext"; d.setAttribute("aria-labelledby", "notexttitle"); document.body.appendChild(d); }
+    var subj = body ? String(body).split("\n")[0].slice(0, 90) : "Question from the " + nat("DBW WISCO") + " site";
+    d.innerHTML = '<div class="d-head"><h2 id="notexttitle">Texting works from a phone</h2><button class="x" data-close aria-label="Close">✕</button></div>' +
+      '<div class="d-body nt-body"><p class="nt-lead">This computer can’t send a text. ' + (body ? "Your order is ready. Pick one:" : "Pick one:") + "</p>" +
+      (mail ? '<div class="nt-opt"><b>1. Email ' + esc(who) + '</b><button type="button" class="btn gold block" data-ntmail>Email it to ' + esc(who) + '</button><small>Opens your email with ' + (body ? "the order" : "a note") + ' written out. No email app on this computer? Send it to <b class="sel">' + esc(mail) + "</b></small></div>" : "") +
+      '<div class="nt-opt"><b>' + (mail ? "2. " : "") + "Text " + esc(who) + ' from your phone</b><span class="nt-num sel">' + esc(num) + "</span>" +
+      (body ? '<button type="button" class="btn chrome block" data-ntcopy>Copy my order</button><small id="ntcopied">Copy it, then paste it into a text to ' + esc(whoEnd) + ".</small>" : "<small>Type that number into your phone’s messages.</small>") + "</div>" +
+      '<button type="button" class="link nt-any" data-ntopen>My computer can text. Open it anyway.</button></div>';
+    d._nt = { body: body || "", cell: one, mail: mail, subj: subj };
+    if (body) { try { navigator.clipboard.writeText(nat(body)).then(function () { var c = $("#ntcopied"); if (c) c.textContent = "Your order is copied. Paste it into a text to " + whoEnd + "."; }, function () {}); } catch (e) {} }
+    if (!d.open) { try { d.showModal(); } catch (e) { d.setAttribute("open", ""); } }
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target, d = $("#notext"), s = d && d._nt;
+    if (s && t.closest("[data-ntmail]")) { mailto(s.mail, s.subj, s.body, []); return; }
+    if (s && t.closest("[data-ntcopy]")) { copyText(s.body, function () { var c = $("#ntcopied"); if (c) c.textContent = "Copied. Paste it into a text."; toast("Order copied"); }); return; }
+    if (s && t.closest("[data-ntopen]")) { location.href = "sms:" + s.cell + (s.body ? "?&body=" + encodeURIComponent(nat(s.body)) : ""); return; }
+    var a = t.closest && t.closest('a[href^="sms:"]'); if (a && !canText()) { e.preventDefault(); noText("", (a.getAttribute("href") || "").replace(/^sms:/, "").split("?")[0]); }
+  });
   function sms(body, cell) {
     body = nat(body);
-    cell = cell || W.textNumber; var many = cell.indexOf(",") > 0, ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    cell = cell || W.textNumber; if (!canText()) { noText(body, cell); return; } var many = cell.indexOf(",") > 0, ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
     /* Group text: iPhone needs the /open?addresses= form, Android takes a comma list. */
     location.href = many && ios ? "sms:/open?addresses=" + cell + "&body=" + encodeURIComponent(body) : "sms:" + cell + "?&body=" + encodeURIComponent(body);
   }
@@ -1356,7 +1380,7 @@
     if (t.closest("[data-quicksms]")) {
       if (!cartLines().length) return; mode = "order"; ordRef = newRef(); var qo = quickOrder(), qt = buildText(qo), qr = route2(qo.rep);
       sms(qt, qr.cell); store.set("last", { date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" }), items: cart.slice() });
-      var qm = $("#quickmsg"); if (qm) { qm.hidden = false; qm.innerHTML = "<b>Last step: hit Send in your messages app.</b> Order prepared. It is not sent yet. Your reference: <b class=\"sel\">" + ordRef + "</b>"; }
+      var qm = $("#quickmsg"); if (qm) { qm.hidden = false; qm.innerHTML = "<b>" + (canText() ? "Last step: hit Send in your messages app." : "Last step: email it, or text it from your phone.") + "</b> Order prepared. It is not sent yet. Your reference: <b class=\"sel\">" + ordRef + "</b>"; }
       return;
     }
     if (t.closest("[data-tosend]")) { extras.stock = $("#xstock").checked; openSend("order"); return; }
