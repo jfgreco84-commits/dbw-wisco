@@ -20,6 +20,8 @@
     set: function (k, v) { try { localStorage.setItem("wisco." + k, JSON.stringify(v)); } catch (e) { } }
   };
   var FRANK = (W.managerName || "Frank").split(" ")[0];
+  /* "reponly": every rep's page and every rep's orders are theirs alone, the same as a solo rep. */
+  if (W.ordersTo === "reponly") (W.reps || []).forEach(function (r) { if ((r.aka || []).indexOf("frank") < 0) r.solo = true; });
   var RW = W.rewards || { review: "10% off your next order", referrer: "10% off their next order" };
   var BREAKS = W.breaks || [12, 24, 36, 50, 100, 150, 200, 500];
   var TIER = { supreme: "Supreme grade", premium: "Better · Premium grade", standard: "Good · Standard grade", economy: "Value · Economy grade", pro: "Pro Series" };

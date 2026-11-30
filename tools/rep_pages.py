@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SITE = ROOT   # the site is the repository root
 BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+REPONLY = bool(re.search(r'^\s*ordersTo:\s*"reponly"', open(os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")), "config.js"), encoding="utf8").read(), re.M))
 RESERVED = {"brand", "img", "share", "team", "tools"}
 
 
@@ -299,7 +300,8 @@ def build(site_url, full=None):
                          ('<span class="footsub">A division of Diamond Blade Warehouse, LLC. In business since 1987.</span>', '<span class="footsub" data-orig="A division of Diamond Blade Warehouse, LLC. In business since 1987.">Diamond Blade Warehouse, LLC. In business since 1987.</span>')):
                 assert page.count(a) == 1, a; page = page.replace(a, b)
             page = page.replace('<html lang="en">', '<html lang="en" class="natl">', 1); assert 'class="natl"' in page and "logo-usa" in page
-        if r.get("solo"): page = page.replace(">Text it to Frank<", ">Text it to %s<" % html.escape(short_name(r["name"]).split(" ")[0]))
+        direct = r.get("solo") or (REPONLY and "frank" not in slug)
+        if direct: page = page.replace(">Text it to Frank<", ">Text it to %s<" % html.escape(short_name(r["name"]).split(" ")[0]))
         sub(r"<title>.*?</title>", "<title>%s</title>" % title_html)
         sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % desc_html)
         sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % title_html)
@@ -316,9 +318,9 @@ def build(site_url, full=None):
         assert n_crawl == 1, "crawl block missing for " + slug
         page, n_ld = re.subn(r'(<script type="application/ld\+json" id="seo-ld">).*?(</script>)', lambda m: m.group(1) + rep_jsonld(r, site_url) + m.group(2), page, count=1, flags=re.S)
         assert n_ld == 1, "json-ld missing for " + slug
-        if r.get("national") or r.get("solo"):
+        if r.get("national") or direct:
             visible = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", "", page).replace("dbwwisco.com", "")
-            bad = re.search(r"Frank|fgreco|213-0084|DBW WISCO", visible)
+            bad = re.search(r"Frank|fgreco|213-0084|DBW WISCO" if r.get("national") else r"Frank|fgreco|213-0084", visible)
             assert not bad, "%s still names the Wisconsin office (%r)" % (slug, bad.group(0) if bad else "")
         open(os.path.join(d, "index.html"), "w", encoding="utf8").write(page)
         # every other name they go by forwards to their page
