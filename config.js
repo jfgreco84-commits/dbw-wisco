@@ -27,8 +27,9 @@ window.WISCO = {
   //   "reponly" = it goes to the customer's rep and nobody else. No copy, no group text, no other name on a rep's page.
   //               With no rep picked (the main page) it still comes to you.
   ordersTo: "reponly",
-  // Accounts with no activity for this many days are yours to reassign. Printed on every order as a reminder.
-  inactiveDays: 18,
+  // Accounts with no order for this many months are updated before reordering, and a new rep may be assigned.
+  // The home page tells customers the same number.
+  inactiveMonths: 18,
 
   // Extra people copied on every emailed order (optional), e.g. ["someone@diamondbladewarehouse.com"].
   alsoCopy: ["awest@diamondbladewarehouse.com"],   // Adam West, Sales Manager
