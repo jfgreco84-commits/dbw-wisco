@@ -5,11 +5,11 @@ import os, sys
 import rep_pages
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)   # the site is the repository root
-TITLE = "Diamond blades shipped nationwide | DBW WISCO"
+TITLE = "DBW WISCO | Diamond Blades, Concrete Saws and Core Bits"
 # Where the store is served. Text-message link previews need a full address for the picture.
 # Change this if the store moves to its own domain.
 SITE_URL = "https://dbwwisco.com/"
-DESC = "Diamond blades shipped nationwide from DBW WISCO, a division of Diamond Blade Warehouse. Superblade G3, T-Rex, Dragon, Dragon Supreme."
+DESC = "DBW WISCO supplies diamond blades, concrete saws and core bits from Wisconsin and ships nationwide. Choose your rep and send your order directly."
 OG_TITLE = TITLE
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Montserrat:wght@500;600;700;800;900&display=swap">'
 body = open(os.path.join(HERE, "page_body.html"), encoding="utf8").read()
@@ -55,6 +55,8 @@ open(os.path.join(SITE, "index.html"), "w", encoding="utf8").write(full)
 open(os.path.join(SITE, "version.txt"), "w", encoding="utf8").write(ver + "\n")   # lets an open phone notice a newer build
 print("wrote index.html")
 print("rep pages:", ", ".join(rep_pages.build(SITE_URL, full)))
+import seo_build
+seo_build.apply()
 
 if "--preview" in sys.argv:
     out = sys.argv[sys.argv.index("--preview") + 1]

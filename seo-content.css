@@ -1,0 +1,10 @@
+.seo-content{background:#fff;color:#172033;padding:32px 20px 48px;font:17px/1.6 Arial,Helvetica,sans-serif}
+.seo-content .seo-inner{max-width:820px;margin:0 auto}
+.seo-content h2{font-size:26px;line-height:1.25;margin:28px 0 12px;color:#071433}
+.seo-content h2:first-child{margin-top:0}
+.seo-content h3{font-size:19px;margin:20px 0 6px}
+.seo-content p,.seo-content li{font-size:17px;line-height:1.6}
+.seo-content a{color:#123fa8;text-decoration:underline}
+.seo-content ul{padding-left:22px}
+body[data-r]:not([data-r="home"]) .seo-content{display:none}
+@media (max-width:860px){.seo-content{padding-right:88px}}

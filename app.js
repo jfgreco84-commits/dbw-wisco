@@ -384,7 +384,7 @@
       '<section class="hero"><div class="wrap"><div>' +
       (function () { var r = repBySlug(me().rep); var rf = store.get("ref", ""); return '<span class="pill"><i>★</i> ' + (r ? (r.title ? esc(r.name) + ", " + esc(r.title) : "Your salesman: " + esc(r.name)) : rf ? "Referred by " + esc(rf) : "A division of Diamond Blade Warehouse, LLC") + " <i>★</i></span>"; })() +
       (r0 ? mineCard(r0) : "") +       '<span class="kick">Simplified reorder</span>' +
-      "<h1>The right blade. Right now.</h1>" +
+      "<h1>" + (window.WISCO_REP === "frankgreco" ? "Diamond Blades from Big Frank Greco" : (!window.WISCO_REP ? "DBW WISCO Diamond Blades and Concrete Saws" : "The right blade. Right now.")) + "</h1>" +
       '<p class="sub">Tell us what you cut. We ship it anywhere in the USA, same day or next. <b>Your blades, your price, 60 seconds.</b></p>' +
       '<div class="herocta"><a class="btn gold herogo shine" href="#reorder">Reorder my blades</a><a class="btn chrome" href="#finder">Find my blade</a></div>' + acctBox() +
       welcomeBack() + (!lastOrder() && !repBySlug(me().rep) ? '<div class="newhere"><b>New here?</b><span>Text a photo of your old blade, or tell us the size and how many. A real rep texts you back with your price.</span><div class="mine-act"><button class="btn gold sm" data-photo>Text a photo of my blade</button><button class="btn chrome sm" data-pricing>Get my price</button></div></div>' : "") +

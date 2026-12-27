@@ -1,0 +1,91 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "LocalBusiness",
+        "Organization"
+      ],
+      "@id": "https://dbwwisco.com/#business",
+      "name": "DBW WISCO",
+      "url": "https://dbwwisco.com/",
+      "logo": "https://dbwwisco.com/brand/logo.webp",
+      "image": "https://dbwwisco.com/brand/share.jpg",
+      "description": "DBW WISCO, a division of Diamond Blade Warehouse, supplies diamond blades, concrete saws and core bits from Wisconsin and ships nationwide.",
+      "telephone": "+14142130084",
+      "email": "fgreco@diamondbladewarehouse.com",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Diamond Blade Warehouse, LLC",
+        "url": "https://www.diamondbladewarehouse.com/"
+      },
+      "employee": {
+        "@id": "https://dbwwisco.com/frankgreco/#frank"
+      },
+      "areaServed": [
+        {
+          "@type": "State",
+          "name": "Wisconsin"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61596571427350",
+        "https://www.instagram.com/dbwwisco/"
+      ],
+      "knowsAbout": [
+        "diamond blades",
+        "concrete blades",
+        "asphalt blades",
+        "masonry blades",
+        "cutting blades",
+        "concrete saws",
+        "asphalt saws",
+        "core bits",
+        "Superblade G3",
+        "T-Rex",
+        "Dragon",
+        "Dragon Supreme"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://dbwwisco.com/frankgreco/#frank",
+      "name": "Frank Greco",
+      "alternateName": "Big Frank Greco",
+      "jobTitle": "General Sales Manager",
+      "telephone": "+14142130084",
+      "email": "fgreco@diamondbladewarehouse.com",
+      "url": "https://dbwwisco.com/frankgreco/",
+      "image": "https://dbwwisco.com/brand/reps/frank.webp",
+      "worksFor": {
+        "@id": "https://dbwwisco.com/#business"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dbwwisco.com/#website",
+      "url": "https://dbwwisco.com/",
+      "name": "DBW WISCO",
+      "publisher": {
+        "@id": "https://dbwwisco.com/#business"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://dbwwisco.com/#webpage",
+      "url": "https://dbwwisco.com/",
+      "name": "DBW WISCO | Diamond Blades, Concrete Saws and Core Bits",
+      "description": "DBW WISCO supplies diamond blades, concrete saws and core bits from Wisconsin and ships nationwide. Choose your rep and send your order directly.",
+      "isPartOf": {
+        "@id": "https://dbwwisco.com/#website"
+      },
+      "about": {
+        "@id": "https://dbwwisco.com/#business"
+      }
+    }
+  ]
+}
