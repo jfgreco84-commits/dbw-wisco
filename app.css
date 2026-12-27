@@ -908,3 +908,11 @@ html.js .about-fallback { display: none !important; }
 .nt-opt small { font: 600 13.5px/1.45 var(--sans); color: #44506b }
 .nt-num { font: 900 30px/1.1 var(--sans); letter-spacing: .02em; color: var(--navy, #0B1F4D) }
 .nt-any { justify-self: start; min-height: 44px }
+
+/* Keep the Ask label and the first three strip buttons fully on a phone screen. */
+@media (max-width: 860px) {
+  .bf { right: max(22px, env(safe-area-inset-right, 0px)); }
+}
+@media (max-width: 430px) {
+  .tools a { padding: 0 10px; letter-spacing: .02em; }
+}

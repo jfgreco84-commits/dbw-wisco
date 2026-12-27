@@ -10,6 +10,7 @@ Customer-facing reorder site for the Wisconsin branch. Static files, no server, 
 | `img/` | Product photos (from diamondbladewarehouse.com) |
 | `tools/families.py` | Blade copy, Best/Better/Good grades, star ratings per material |
 | `tools/build.py` | Builds `catalog.js` from the monthly price list |
+| `tools/seo/` | Approved search-page copy, applied by `tools/seo_build.py` on every assemble |
 
 ## New price list each month
 
@@ -23,6 +24,8 @@ price range, the site never commits to a price, and the rep sets the number. `--
 multipliers still builds quantity brackets (`priceMode: "brackets"`).
 python3 tools/assemble.py
 ```
+
+`assemble.py` also writes the search pages (concrete blades, asphalt blades, masonry blades, cutting blades, concrete saws, asphalt saws, core bits) and the visible text on the homepage and `/frankgreco/`. That copy lives in `tools/seo/`. Do not hand-edit the generated HTML.
 
 Then commit `wisco/`. **Never commit the price list itself. It contains cost.**
 
